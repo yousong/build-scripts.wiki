@@ -1,3 +1,9 @@
+Facts about `all.bash`, `make.bash`, `run.bash`
+
+0. They are not supposed to be run standalone
+1. `all.bash` sources `make.bash` and runs `run.bash`
+2. Run `./all.bash --no-clean` to do incremental rebuild
+
 How to setup env manually for building go1.5
 
 	# build cmd/dist first
@@ -24,6 +30,7 @@ How to do a fast rebuild
 
 	# without the -a flag (rebuild all)
 	go tool dist bootstrap
+	CC=$CC_FOR_TARGET "$GOTOOLDIR"/go_bootstrap install $GO_FLAGS -gcflags "$GO_GCFLAGS" -ldflags "$GO_LDFLAGS" -v std cmd
 
 How to run a single test
 
